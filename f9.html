@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>My Trendy Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#ffffff;
+  --text:#222;
+  --card:#fff;
+}
+
+.dark{
+  --bg:#0f0f0f;
+  --text:#fff;
+  --card:#1c1c1c;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth;}
+body{
+  font-family:"Poppins",sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  transition:.3s;
+}
+
+/*** NAV ***/
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 50px;
+  position:sticky;
+  top:0;
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(15px);
+  z-index:20;
+}
+nav ul{display:flex;gap:25px;list-style:none;}
+nav a{color:var(--text);text-decoration:none;font-weight:500;}
+nav a:hover{color:#8a57ff;transition:.3s;}
+
+.toggle-btn{
+  cursor:pointer;
+  font-weight:600;
+  padding:8px 14px;
+  background:#8a57ff;
+  border:none;
+  border-radius:6px;
+  color:white;
+}
+
+/*** HERO ***/
+header{
+  height:100vh;
+  background:url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97') no-repeat center/cover;
+  display:flex;
+  align-items:center;
+  padding:0 50px;
+  position:relative;
+}
+.hero-content{
+  max-width:600px;
+  background:rgba(0,0,0,0.45);
+  padding:25px;
+  border-radius:12px;
+  backdrop-filter:blur(10px);
+  color:white;
+}
+.hero-content h1{font-size:3rem;font-weight:800;}
+.hero-content span{color:#ffbdf7;font-weight:700;}
+.typewriter{font-size:1.3rem;margin-top:10px;font-weight:400;}
+
+.profile-img{
+  width:200px;
+  height:200px;
+  border-radius:50%;
+  border:5px solid white;
+  margin-bottom:15px;
+}
+
+/*** SECTIONS ***/
+section{
+  padding:80px 50px;
+  max-width:1100px;
+  margin:auto;
+}
+
+h2{text-align:center;font-size:2.2rem;margin-bottom:25px;}
+
+/*** PROJECT SLIDER ***/
+.slider-container{
+  width:100%;
+  overflow:hidden;
+  position:relative;
+}
+.slider{
+  display:flex;
+  width:300%;
+  transition:.6s;
+}
+.slider img{
+  width:100%;
+  border-radius:20px;
+}
+.slider-buttons{
+  margin-top:15px;
+  text-align:center;
+}
+.slider-buttons button{
+  padding:8px 15px;
+  margin:5px;
+  border:none;
+  background:#8a57ff;
+  color:white;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+/*** CONTACT FORM ***/
+form{
+  max-width:550px;
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+input,textarea{
+  padding:12px;
+  border-radius:10px;
+  border:1px solid #ccc;
+  outline:none;
+}
+button.submit{
+  background:#8a57ff;
+  color:white;
+  border:none;
+  padding:12px;
+  border-radius:20px;
+  cursor:pointer;
+}
+button.submit:hover{opacity:.8;}
+
+footer{text-align:center;padding:20px;font-size:.9rem;}
+
+/*** Scroll Animation ***/
+.reveal{
+  opacity:0;
+  transform:translateY(40px);
+  transition:0.8s;
+}
+.reveal.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+  <h3>✨ Portfolio</h3>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+
+  <button class="toggle-btn" onclick="toggleMode()">Dark Mode</button>
+</nav>
+
+<header>
+  <div>
+    <img src="img2.png" class="profile-img">
+    <div class="hero-content">
+      <h1>Hello, I'm <span>Snigdha</span></h1>
+      <p class="typewriter"></p>
+
+      <br>
+      <a href="resume.pdf" download>
+        <button class="toggle-btn">⬇ Download Resume</button>
+      </a>
+    </div>
+  </div>
+</header>
+
+<section id="about" class="reveal">
+  <h2>About Me</h2>
+  <p style="text-align:center;">I build modern, aesthetic websites using advanced UI, animation and interactive elements. I focus on creating pixel-perfect and responsive designs.</p>
+</section>
+
+<section id="projects" class="reveal">
+  <h2>Featured Work</h2>
+
+  <div class="slider-container">
+    <div class="slider" id="slider">
+      <img src="https://via.placeholder.com/1000x600">
+      <img src="https://via.placeholder.com/1000x600">
+      <img src="https://via.placeholder.com/1000x600">
+    </div>
+  </div>
+
+  <div class="slider-buttons">
+    <button onclick="slide(0)">1</button>
+    <button onclick="slide(1)">2</button>
+    <button onclick="slide(2)">3</button>
+  </div>
+</section>
+
+<section id="contact" class="reveal">
+  <h2>Contact Me</h2>
+  <form>
+    <input placeholder="Your Name">
+    <input type="email" placeholder="Your Email">
+    <textarea rows="5" placeholder="Write Message..."></textarea>
+    <button class="submit">Send Message</button>
+  </form>
+</section>
+
+<footer>© 2025 | Snigdha | All Rights Reserved</footer>
+
+<script>
+// DARK MODE
+function toggleMode(){
+  document.body.classList.toggle("dark");
+}
+
+// TYPEWRITER
+const text = "Web Developer | Designer | Trendy UI Creator ✨";
+let i=0;
+function typeEffect(){
+  document.querySelector(".typewriter").textContent = text.slice(0, i++);
+  if(i <= text.length) setTimeout(typeEffect, 80);
+}
+typeEffect();
+
+// SLIDER
+function slide(index){
+  document.getElementById("slider").style.transform = `translateX(-${index*100}%)`;
+}
+
+// SCROLL REVEAL
+window.addEventListener("scroll",()=>{
+  document.querySelectorAll(".reveal").forEach(el=>{
+    let top = el.getBoundingClientRect().top;
+    if(top < window.innerHeight - 100){
+      el.classList.add("show");
+    }
+  });
+});
+</script>
+</body>
+</html>
